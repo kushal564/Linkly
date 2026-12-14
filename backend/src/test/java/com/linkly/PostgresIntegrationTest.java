@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest
 @TestPropertySource(properties = {
+        "spring.datasource.password=testcontainers",
         "spring.jpa.hibernate.ddl-auto=validate",
         "spring.flyway.enabled=true",
         "app.cache.enabled=false",
