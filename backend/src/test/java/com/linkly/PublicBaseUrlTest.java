@@ -10,6 +10,7 @@ import com.google.zxing.common.HybridBinarizer;
 import com.linkly.dto.auth.RegisterRequest;
 import com.linkly.dto.url.CreateUrlRequest;
 import com.linkly.repository.ClickEventRepository;
+import com.linkly.repository.PasswordResetTokenRepository;
 import com.linkly.repository.RefreshTokenRepository;
 import com.linkly.repository.ShortUrlRepository;
 import com.linkly.repository.UserRepository;
@@ -61,6 +62,8 @@ class PublicBaseUrlTest {
         @Autowired
         private RefreshTokenRepository refreshTokenRepository;
         @Autowired
+        private PasswordResetTokenRepository passwordResetTokenRepository;
+        @Autowired
         private UserRepository userRepository;
 
         private String token;
@@ -69,6 +72,7 @@ class PublicBaseUrlTest {
         void setUp() throws Exception {
             clickEventRepository.deleteAll();
             shortUrlRepository.deleteAll();
+            passwordResetTokenRepository.deleteAll();
             refreshTokenRepository.deleteAll();
             userRepository.deleteAll();
 
@@ -132,6 +136,8 @@ class PublicBaseUrlTest {
         @Autowired
         private RefreshTokenRepository refreshTokenRepository;
         @Autowired
+        private PasswordResetTokenRepository passwordResetTokenRepository;
+        @Autowired
         private UserRepository userRepository;
 
         private String token;
@@ -140,6 +146,7 @@ class PublicBaseUrlTest {
         void setUp() throws Exception {
             clickEventRepository.deleteAll();
             shortUrlRepository.deleteAll();
+            passwordResetTokenRepository.deleteAll();
             refreshTokenRepository.deleteAll();
             userRepository.deleteAll();
 
