@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:linkly_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+app:
+  public-base-url: http://localhost:8080
+  frontend-url: http://localhost:5173
+  jwt:
+    secret: dGVzdC1qd3Qtc2VjcmV0LWtleS10aGF0LWlzLWF0LWxlYXN0LTY0LWJ5dGVzLWxvbmctZm9yLWhzMjU2LXNpZ25pbmc=
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+  cache:
+    enabled: false
+  rate-limit:
+    enabled: false
+  analytics:
+    visitor-salt: test-visitor-salt-only
+  auth:
+    expose-reset-token-in-response: true

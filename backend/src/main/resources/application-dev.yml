@@ -1,0 +1,8 @@
+app:
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080}
+  auth:
+    expose-reset-token-in-response: true
+
+logging:
+  level:
+    com.linkly: DEBUG
